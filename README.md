@@ -41,12 +41,18 @@ The project focuses on data preprocessing, exploratory data analysis, visualizat
 
 ### 1. Data Collection
 Obtain the cardiovascular dataset containing relevant health-related attributes.
+<img width="1000" height="auto" alt="image" src="https://github.com/user-attachments/assets/e5d548bd-b4e4-4342-82db-a6110ce183cb" />
+
 
 ### 2. Data Preprocessing
 Prepare the dataset by handling missing values, checking data types, and organizing the data for analysis.
+<img width="977" height="848" alt="image" src="https://github.com/user-attachments/assets/b4561e46-2574-4d35-832c-7be1eb6813ca" />
+
 
 ### 3. Exploratory Data Analysis (EDA)
 Explore the dataset through statistical analysis and visualizations to identify patterns and relationships.
+<img width="1000" height="auto" alt="image" src="https://github.com/user-attachments/assets/f5a7a8cb-fe59-4376-9b27-449cb047c6b3" />
+
 
 ### 4. Model Development
 Apply suitable machine learning algorithms to develop a cardiovascular disease prediction model.
