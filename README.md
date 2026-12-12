@@ -56,9 +56,13 @@ Explore the dataset through statistical analysis and visualizations to identify 
 
 ### 4. Model Development
 Apply suitable machine learning algorithms to develop a cardiovascular disease prediction model.
+<img width="1000" height="auto" alt="image" src="https://github.com/user-attachments/assets/db020b04-4381-4615-b1a9-966785109704" />
+
 
 ### 5. Model Evaluation
 Evaluate the developed model using appropriate performance metrics.
+<img width="1000" height="auto" alt="image" src="https://github.com/user-attachments/assets/7473f7f9-5a7b-4083-ae32-bf38a9041715" />
+
 
 ---
 
