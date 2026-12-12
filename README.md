@@ -1,194 +1,168 @@
-# CardioVision AI - Cardiovascular Disease Prediction & Clinical Decision Support
+# Cardiovascular Disease Prediction
 
-An enterprise-grade, portfolio-quality Health Analytics web application and machine learning pipeline for cardiovascular disease risk stratification. Built using **Python**, **Scikit-Learn**, **Streamlit**, and **Plotly** on a derivation cohort of **70,000 patient examinations**.
-
----
-
-## Key Application Modules
-
-### 1. Individual Risk Assessment
-- **Semicircular Risk Gauge**: Real-time Plotly indicator with the 4 standardized clinical risk zones (*Low*, *Moderate*, *Elevated*, *Critical*).
-- **Interactive Visual Scales**:
-  - **AHA Blood Pressure Spectrum**: Dynamic categorization into Normal, Elevated, Stage 1, and Stage 2 Hypertension.
-  - **WHO Body Mass Index (BMI) Spectrum**: Live visual indicator across Underweight, Normal, Overweight, and Obese ranges.
-- **Explainable AI (XAI) "Why This Result?"**:
-  - Horizontal bar chart attributing risk to individual clinical factors using **SHAP TreeExplainer** (with graceful fallback to normalized median deviations).
-- **Interactive What-If Intervention Simulator**:
-  - Live sliders to simulate the impact of lifestyle modifications (smoking cessation, weight loss, blood pressure control, aerobic exercise) showing before/after risk delta.
-- **"Compare With People Like You"**:
-  - Benchmarks the patient's vitals against the statistical average of peers in the derivation cohort matching their specific age band and biological sex.
-- **Downloadable Clinical PDF Report**:
-  - Standardized 1-page clinical summary generated with `fpdf2` containing patient vitals, risk tier, flagged indicators, customized lifestyle recommendations, and medical disclaimers.
-- **Session Assessment History**:
-  - In-memory history table of all evaluations performed during the active session with CSV export.
-
-### 2. Cohort Batch Screening
-- Upload CSV cohorts with automatic delimiter detection (comma or semicolon).
-- Rigorous data validation checking for missing columns, data types, and physiological bounds ($ap\_hi > ap\_lo$).
-- Downloadable sample batch CSV template (`cardio_batch_sample_template.csv`).
-- Cohort risk distribution breakdown (interactive Plotly donut and histogram).
-- Export complete screening results with risk tiers to CSV.
-
-### 3. Interactive Population Data Explorer
-- Dynamic Plotly charts with multi-variable cohort filters (Age range, Biological Sex, Smoking habit, Physical activity).
-- Interactive Pearson correlation heatmap with hover telemetry.
-- Systolic and Diastolic blood pressure box/violin comparisons between healthy and diseased individuals.
-- Risk prevalence curves across age brackets, WHO BMI categories, and clinical cholesterol tiers.
-- High-resolution (300 DPI) publication PNG archive viewer.
-
-### 4. Model Benchmarking & Decision Threshold Tuning
-- Cross-algorithm performance comparison table:
-  - **Random Forest (RF)**: **73.31% Accuracy** | **0.7992 ROC-AUC**
-  - **K-Nearest Neighbor (KNN)**: 72.92% Accuracy | 0.7879 ROC-AUC
-  - **Decision Trees (DT)**: 72.90% Accuracy | 0.7922 ROC-AUC
-  - **Logistic Regression (LR)**: 72.68% Accuracy | 0.7912 ROC-AUC
-  - **Support Vector Machines (SVM)**: 72.61% Accuracy | 0.7910 ROC-AUC
-- Interactive diagnostic ROC-AUC curves for all 5 models.
-- **Clinical Decision Threshold Slider** (0.10 to 0.90): Live Precision vs. Recall vs. F1-score trade-off simulation with clinical commentary explaining why high screening sensitivity (recall) is prioritized to prevent false negatives.
-
-### 5. Clinical Knowledge Base
-- Reference standards for American Heart Association (AHA/ACC 2017) blood pressure categories.
-- World Health Organization (WHO) Body Mass Index classifications.
-- Lipid panel and fasting blood glucose risk tiers.
-- Evidence-based prevention protocols (DASH dietary sodium guidelines, aerobic activity quotas, and smoking cessation recovery timeline).
-
-### 6. Methodology & Responsible AI
-- Full derivation cohort specifications (70,000 records).
-- Preprocessing methodology and feature engineering derivations.
-- Transparent reporting of the ~73.3% accuracy threshold and clinical limitations.
-- Zero-persistence privacy guarantee (all processing occurs in-memory).
+**An exploratory machine learning project focused on cardiovascular disease prediction using data analysis and predictive modelling.**
 
 ---
 
-## Architecture & Codebase Structure
+## About the Project
 
-```
-Cardiovascular prediction project/
+Cardiovascular Disease Prediction is a machine learning project designed to explore health-related data and identify patterns associated with cardiovascular disease.
+
+The project focuses on data preprocessing, exploratory data analysis, visualization, and predictive modelling to understand how different health-related factors contribute to cardiovascular disease prediction.
+
+---
+
+## Project Objectives
+
+- Analyze cardiovascular health-related datasets.
+- Identify important patterns and relationships between health indicators.
+- Apply machine learning techniques for predictive modelling.
+- Evaluate model performance using appropriate evaluation metrics.
+- Visualize insights obtained from the dataset.
+
+---
+
+## Technologies & Tools Used
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Data Manipulation | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn |
+| Machine Learning | Scikit-learn |
+| Development Environment | Jupyter Notebook |
+| Version Control | Git, GitHub |
+
+*Update this list according to the libraries actually used in your project.*
+
+---
+
+## Project Workflow
+
+### 1. Data Collection
+Obtain the cardiovascular dataset containing relevant health-related attributes.
+
+### 2. Data Preprocessing
+Prepare the dataset by handling missing values, checking data types, and organizing the data for analysis.
+
+### 3. Exploratory Data Analysis (EDA)
+Explore the dataset through statistical analysis and visualizations to identify patterns and relationships.
+
+### 4. Model Development
+Apply suitable machine learning algorithms to develop a cardiovascular disease prediction model.
+
+### 5. Model Evaluation
+Evaluate the developed model using appropriate performance metrics.
+
+---
+
+## Key Components
+
+- Dataset exploration and analysis
+- Data cleaning and preprocessing
+- Statistical analysis
+- Data visualization
+- Machine learning implementation
+- Predictive model evaluation
+
+---
+
+## Project Structure
+
+```text
+Cardiovascular_prediction/
 │
-├── app.py                         # Streamlit application entrypoint & sidebar router
-├── main.py                        # Pipeline runner (EDA, training, validation, export)
-├── requirements.txt               # Dependencies
-├── .gitignore                     # Git exclusions (.venv, caches, etc.)
+├── dataset/
+├── notebooks/
+├── models/
+├── images/
 │
-├── .streamlit/
-│   └── config.toml                # Streamlit clinical design theme & typography
-│
-├── src/                           # Core analytical modules
-│   ├── data_preprocessing.py      # Cleaning, physiological filters, and feature engineering
-│   ├── eda_visualization.py       # High-resolution seaborn/matplotlib plots
-│   ├── model_training.py          # 5-algorithm cross-validation & ROC serialization
-│   └── predict.py                 # CardiovascularPredictor singleton with SHAP & fallbacks
-│
-├── ui/                            # Clean presentation layer
-│   ├── styles.py                  # Design system, CSS variables, and vector SVG styling
-│   ├── components.py              # Plotly gauge, visual scales, SVG hero header, disclaimers
-│   └── pages/                     # Modular multi-page application views
-│       ├── predictor.py           # Individual assessment & What-If simulator
-│       ├── batch.py               # Cohort CSV screening & triage
-│       ├── explore.py             # Interactive population Plotly explorer
-│       ├── model.py               # Benchmarking, ROC curves & threshold calibration
-│       ├── learn.py               # AHA/WHO clinical standards & DASH guidelines
-│       └── about.py               # Dataset methodology & limitations
-│
-├── utils/                         # Operational helper utilities
-│   ├── helpers.py                 # Presets, CSV template generator, schema validation
-│   └── report_generator.py        # 1-page clinical PDF report generator (fpdf2)
-│
-├── data/                          # Data store
-│   └── sample.parquet             # Anonymized 5,000-row sample for fast data exploration
-│
-├── models/                        # Serialized artifacts
-│   ├── best_cardio_model.joblib   # Trained Random Forest classifier
-│   ├── scaler.joblib              # Fitted StandardScaler
-│   ├── model_metadata.json        # Training hyperparameters & metrics
-│   ├── model_comparison.csv       # 5-model benchmark metrics table
-│   ├── roc_data.json              # Precomputed ROC coordinates for all models
-│   └── dataset_summary.json       # Population cohort averages for benchmarking
-│
-├── tests/                         # Automated test suite
-│   └── test_predictor.py          # Pytest validation for predictor & batch schema
-│
-└── visualizations/                # Generated 300 DPI publication plots (01-11)
+├── main.py
+├── requirements.txt
+├── README.md
+└── .gitignore
 ```
 
+*Note: This is a suggested structure. Replace it with your actual repository structure.*
+
 ---
 
-## Installation & Local Execution
+## Getting Started
 
-### 1. Prerequisites
-- Python 3.10 - 3.14
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+- Python 3.x
+- Jupyter Notebook
 - Git
 
-### 2. Clone Repository & Setup Virtual Environment
+### 1. Clone the Repository
+
 ```bash
-# Clone repository
-git clone https://github.com/yourusername/cardiovascular-prediction.git
-cd cardiovascular-prediction
+git clone https://github.com/saravana132007/Cardiovascular_prediction.git
+```
 
-# Create isolated virtual environment
-python -m venv .venv
+### 2. Navigate to the Project Directory
 
-# Activate virtual environment
-# Windows (PowerShell):
-.\.venv\Scripts\Activate.ps1
-# macOS / Linux:
-source .venv/bin/activate
+```bash
+cd Cardiovascular_prediction
+```
 
-# Upgrade pip and install dependencies
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 4. Install Dependencies
+
+If a `requirements.txt` file is available:
+
+```bash
 pip install -r requirements.txt
 ```
 
-### 3. Run Pipeline (Optional if artifacts exist)
+### 5. Run the Project
+
+If the project uses Jupyter Notebook:
+
 ```bash
-python main.py
+jupyter notebook
 ```
 
-### 4. Launch the Web Application
-```bash
-streamlit run app.py
-```
-Open your web browser at `http://localhost:8501`.
+Open the relevant notebook and execute its cells.
+
+If your project uses a Python script, run the appropriate entry-point file.
 
 ---
 
-## Automated Test Verification
+## Future Improvements
 
-Run the test suite with `pytest`:
-```bash
-pytest tests/ -v
-```
-
-All 7 core test cases will execute:
-1. Model loading and pipeline initialization.
-2. Input preprocessing and 14-feature schema alignment.
-3. Prediction output format and dictionary schema.
-4. Risk tier calibration and probability bounds ($0.0 \le P \le 1.0$).
-5. Hemodynamic consistency ($ap\_hi > ap\_lo$).
-6. Factor contribution attribution (SHAP TreeExplainer or heuristic fallback).
-7. Batch CSV uploader validation and range checking.
+- Experiment with additional machine learning algorithms.
+- Improve predictive model performance.
+- Introduce interactive data visualizations.
+- Develop a user-friendly prediction interface.
+- Explore model explainability techniques.
 
 ---
 
-## Deployment to Streamlit Community Cloud
+## Important Disclaimer
 
-1. Initialize git and commit:
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: complete modern CardioVision AI analytics platform"
-   ```
-2. Push to GitHub:
-   ```bash
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/cardiovascular-risk-ai.git
-   git push -u origin main
-   ```
-3. Log in to [Streamlit Community Cloud](https://share.streamlit.io).
-4. Click **New app**, select your repository and set `app.py` as the main file path.
-5. Deploy!
+This project is developed for educational and research purposes only. Its predictions are not medical diagnoses and should not be used for clinical decision-making. Always consult qualified healthcare professionals for medical concerns.
 
 ---
 
-## Academic & Clinical Disclaimer
+## Author
 
-This application is developed strictly for research, educational, and computational screening demonstration purposes. It does not provide medical diagnoses and cannot substitute for individualized physician evaluation, diagnostic laboratory tests, or urgent cardiac intervention.
+**Saravana Raj**
+
+---
+
+**Cardiovascular Prediction | Data. Insights. Intelligence.**
